@@ -4,17 +4,22 @@
  * on the AMAZON_TAG line below (for example "strangetx-20"), then commit.
  * Until a tag is set, NOTHING renders — so this file is safe to ship as-is.
  *
- * TO PAUSE (for example if the Associates account is closed or under review):
- * set AMAZON_TAG to "" — the shelf and its disclosure disappear everywhere.
+ * TO PAUSE OR RESUME: use SHELF_ENABLED below. Keep the tag itself on record.
  *
  * One tag here activates the shelf on every article at once.
  */
 (function () {
   "use strict";
 
-  var AMAZON_TAG = "strangetexa05-20"; // Amazon Associates tag — LIVE
+  var AMAZON_TAG = "strangetexa05-20"; // Amazon Associates tag (kept on record)
 
-  if (!AMAZON_TAG) return; // stays completely invisible until activated
+  // Commercial switch. false = the shelf and its disclosure are not shown anywhere.
+  // Paused 22 Dec 2026 until Associates eligibility (tax information, account
+  // status) is confirmed. Set to true only after that check and an update of
+  // privacy.html#affiliate.
+  var SHELF_ENABLED = false;
+
+  if (!SHELF_ENABLED || !AMAZON_TAG) return; // stays completely invisible
 
   // Themed reading lists. Search-based links (no fragile product IDs).
   var SHELVES = {
