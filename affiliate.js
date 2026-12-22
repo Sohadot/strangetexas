@@ -4,6 +4,9 @@
  * on the AMAZON_TAG line below (for example "strangetx-20"), then commit.
  * Until a tag is set, NOTHING renders — so this file is safe to ship as-is.
  *
+ * TO PAUSE (for example if the Associates account is closed or under review):
+ * set AMAZON_TAG to "" — the shelf and its disclosure disappear everywhere.
+ *
  * One tag here activates the shelf on every article at once.
  */
 (function () {
@@ -35,7 +38,8 @@
     ".strange-shelf .shelf-list li{margin-bottom:0.65rem;}" +
     ".strange-shelf .shelf-link{color:#e8dcc8;text-decoration:none;font-size:0.95rem;border-bottom:1px solid rgba(200,134,10,0.25);transition:color .2s;}" +
     ".strange-shelf .shelf-link:hover{color:#c8860a;}" +
-    ".strange-shelf .shelf-disclosure{margin:1.2rem 0 0;font-size:0.72rem;font-style:italic;color:rgba(232,220,200,0.4);}";
+    ".strange-shelf .shelf-disclosure{margin:0 0 1rem;font-size:0.78rem;font-style:italic;color:rgba(232,220,200,0.6);}" +
+    ".strange-shelf .shelf-disclosure a{color:#c8860a;}";
 
   var style = document.createElement("style");
   style.textContent = css;
@@ -45,12 +49,15 @@
   for (var i = 0; i < boxes.length; i++) {
     var el = boxes[i];
     var items = SHELVES[el.getAttribute("data-shelf")] || SHELVES.folklore;
-    var html = '<span class="shelf-title">From the Strange Texas Shelf</span><ul class="shelf-list">';
+    var html = '<span class="shelf-title">From the Strange Texas Shelf</span>' +
+               '<p class="shelf-disclosure">As an Amazon Associate I earn from qualifying purchases. ' +
+               'The links below go to Amazon. <a href="/privacy.html#affiliate">Learn more</a>.</p>' +
+               '<ul class="shelf-list">';
     for (var j = 0; j < items.length; j++) {
       html += '<li><a class="shelf-link" href="' + amazon(items[j]) +
               '" target="_blank" rel="sponsored noopener nofollow">' + items[j] + ' &rarr;</a></li>';
     }
-    html += '</ul><p class="shelf-disclosure">As an Amazon Associate, Strange Texas earns from qualifying purchases.</p>';
+    html += '</ul>';
     el.innerHTML = html;
   }
 })();
